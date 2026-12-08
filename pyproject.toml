@@ -38,6 +38,10 @@ dev = [
 line-length = 120
 target-version = "py311"
 
+[tool.ruff.format]
+# README code blocks are aligned by hand
+exclude = ["*.md"]
+
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "RUF"]
 # typographic primes and quotes are intentional

@@ -1,5 +1,8 @@
 # manim-git
 
+[![CI](https://github.com/huesken-org/manim-git/actions/workflows/ci.yml/badge.svg)](https://github.com/huesken-org/manim-git/actions/workflows/ci.yml)
+[![Examples](https://github.com/huesken-org/manim-git/actions/workflows/examples.yml/badge.svg)](https://huesken-org.github.io/manim-git/)
+
 Animated git commit graphs for [Manim Community](https://www.manim.community/).
 
 You describe what happens in git terms (`commit`, `checkout -b`, `merge`, `rebase -i`,
@@ -100,6 +103,9 @@ self.play(mr.push("local", "origin"))
 
 ## Examples
 
+**[See all examples rendered, with their source](https://huesken-org.github.io/manim-git/)**
+(rebuilt on every push to `main`).
+
 `examples/` has 46 scenes, grouped by topic (`basics`, `merging`, `rewriting`,
 `remotes`, `stash`, `referencing`, `workflows`, `styles`). Choose the orientation with an
 environment variable:
@@ -115,6 +121,7 @@ MANIM_GIT_ORIENTATION=horizontal uv run manim -pql examples/remotes.py FetchPull
 uv sync
 uv run pytest
 uv run ruff check .
+uv run python scripts/build_gallery.py   # render all examples into site/
 ```
 
 ## License
